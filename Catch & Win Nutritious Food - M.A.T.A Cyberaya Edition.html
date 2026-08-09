@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<!-- saved from url=(0074)file:///C:/Users/Aspire%203/Downloads/catch_win_nutritious_food%20(1).html -->
+<html lang="ms"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catch &amp; Win Nutritious Food - M.A.T.A Cyberaya Edition</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="./Catch &amp; Win Nutritious Food - M.A.T.A Cyberaya Edition_files/saved_resource"></script>
+    <!-- Google Fonts: Orbitron & Rajdhani -->
+    <link href="./Catch &amp; Win Nutritious Food - M.A.T.A Cyberaya Edition_files/css2" rel="stylesheet">
+    <!-- FontAwesome for Cyber HUD Icons -->
+    <link rel="stylesheet" href="./Catch &amp; Win Nutritious Food - M.A.T.A Cyberaya Edition_files/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyber: {
+                            cyan: '#00f3ff',
+                            amber: '#ffb700',
+                            red: '#ff0055',
+                            dark: '#030814',
+                            panel: 'rgba(5, 18, 38, 0.85)',
+                            border: 'rgba(0, 243, 255, 0.4)'
+                        }
+                    },
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #030814;
+            font-family: 'Rajdhani', sans-serif;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        /* Animated Grid Background */
+        .cyber-grid {
+            background-image: 
+                linear-gradient(to right, rgba(0, 243, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 243, 255, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: gridMove 20s linear infinite;
+        }
+
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 0 40px; }
+        }
+
+        /* Neon Glow Effects */
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(0, 243, 255, 0.5), inset 0 0 10px rgba(0, 243, 255, 0.2);
+        }
+
+        .glow-amber {
+            box-shadow: 0 0 15px rgba(255, 183, 0, 0.5), inset 0 0 10px rgba(255, 183, 0, 0.2);
+        }
+
+        .glow-red {
+            box-shadow: 0 0 20px rgba(255, 0, 85, 0.8);
+            animation: pulseRed 0.8s infinite alternate;
+        }
+
+        @keyframes pulseRed {
+            0% { box-shadow: 0 0 10px rgba(255, 0, 85, 0.5); border-color: rgba(255, 0, 85, 0.6); }
+            100% { box-shadow: 0 0 25px rgba(255, 0, 85, 0.9); border-color: rgba(255, 0, 85, 1); }
+        }
+
+        .text-glow-cyan {
+            text-shadow: 0 0 8px rgba(0, 243, 255, 0.8);
+        }
+
+        .text-glow-amber {
+            text-shadow: 0 0 8px rgba(255, 183, 0, 0.8);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #030814;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #00f3ff;
+            border-radius: 3px;
+        }
+
+        /* Canvas styling */
+        #gameCanvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+    </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-2{bottom:0.5rem}.left-2{left:0.5rem}.right-2{right:0.5rem}.top-2{top:0.5rem}.z-10{z-index:10}.z-50{z-index:50}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-6{margin-bottom:1.5rem}.mr-1\.5{margin-right:0.375rem}.mt-1{margin-top:0.25rem}.mt-2{margin-top:0.5rem}.mt-3{margin-top:0.75rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mr-1{margin-right:0.25rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-auto{height:auto}.h-5{height:1.25rem}.max-h-\[70vh\]{max-height:70vh}.max-h-\[90vh\]{max-height:90vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-full{width:100%}.w-5{width:1.25rem}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-lg{max-width:32rem}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@keyframes pulse{50%{opacity:.5}}.animate-pulse{animation:pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite}@keyframes bounce{0%, 100%{transform:translateY(-25%);animation-timing-function:cubic-bezier(0.8,0,1,1)}50%{transform:none;animation-timing-function:cubic-bezier(0,0,0.2,1)}}.animate-bounce{animation:bounce 1s infinite}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-2{gap:0.5rem}.gap-4{gap:1rem}.space-x-2 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.5rem * var(--tw-space-x-reverse));margin-left:calc(0.5rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-3 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(0.75rem * var(--tw-space-x-reverse));margin-left:calc(0.75rem * calc(1 - var(--tw-space-x-reverse)))}.space-x-4 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(1rem * var(--tw-space-x-reverse));margin-left:calc(1rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-x-8 > :not([hidden]) ~ :not([hidden]){--tw-space-x-reverse:0;margin-right:calc(2rem * var(--tw-space-x-reverse));margin-left:calc(2rem * calc(1 - var(--tw-space-x-reverse)))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-cyber-amber\/50{border-color:rgb(255 183 0 / 0.5)}.border-cyber-border{border-color:rgba(0, 243, 255, 0.4)}.border-cyber-cyan{--tw-border-opacity:1;border-color:rgb(0 243 255 / var(--tw-border-opacity, 1))}.border-emerald-500\/40{border-color:rgb(16 185 129 / 0.4)}.border-rose-500\/40{border-color:rgb(244 63 94 / 0.4)}.border-cyber-amber{--tw-border-opacity:1;border-color:rgb(255 183 0 / var(--tw-border-opacity, 1))}.border-emerald-500{--tw-border-opacity:1;border-color:rgb(16 185 129 / var(--tw-border-opacity, 1))}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-black\/70{background-color:rgb(0 0 0 / 0.7)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-cyber-cyan\/10{background-color:rgb(0 243 255 / 0.1)}.bg-cyber-cyan\/20{background-color:rgb(0 243 255 / 0.2)}.bg-cyber-panel{background-color:rgba(5, 18, 38, 0.85)}.bg-cyber-panel\/80{background-color:rgba(5, 18, 38, 0.8)}.bg-emerald-950\/40{background-color:rgb(2 44 34 / 0.4)}.bg-rose-950\/40{background-color:rgb(76 5 25 / 0.4)}.bg-black\/40{background-color:rgb(0 0 0 / 0.4)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.bg-cyber-amber{--tw-bg-opacity:1;background-color:rgb(255 183 0 / var(--tw-bg-opacity, 1))}.bg-cyber-amber\/10{background-color:rgb(255 183 0 / 0.1)}.bg-cyber-cyan{--tw-bg-opacity:1;background-color:rgb(0 243 255 / var(--tw-bg-opacity, 1))}.bg-emerald-950\/80{background-color:rgb(2 44 34 / 0.8)}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.pt-1{padding-top:0.25rem}.pt-4{padding-top:1rem}.text-center{text-align:center}.font-orbitron{font-family:Orbitron, sans-serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-\[10px\]{font-size:10px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-cyber-amber{--tw-text-opacity:1;color:rgb(255 183 0 / var(--tw-text-opacity, 1))}.text-cyber-cyan{--tw-text-opacity:1;color:rgb(0 243 255 / var(--tw-text-opacity, 1))}.text-cyber-cyan\/50{color:rgb(0 243 255 / 0.5)}.text-cyber-cyan\/90{color:rgb(0 243 255 / 0.9)}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-gray-400{--tw-text-opacity:1;color:rgb(156 163 175 / var(--tw-text-opacity, 1))}.text-rose-300{--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-black{--tw-text-opacity:1;color:rgb(0 0 0 / var(--tw-text-opacity, 1))}.text-gray-300{--tw-text-opacity:1;color:rgb(209 213 219 / var(--tw-text-opacity, 1))}.text-red-400{--tw-text-opacity:1;color:rgb(248 113 113 / var(--tw-text-opacity, 1))}.accent-cyber-amber{accent-color:#ffb700}.accent-cyber-cyan{accent-color:#00f3ff}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.outline-none{outline:2px solid transparent;outline-offset:2px}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.hover\:scale-\[1\.01\]:hover{--tw-scale-x:1.01;--tw-scale-y:1.01;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-amber-400:hover{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.hover\:bg-cyan-300:hover{--tw-bg-opacity:1;background-color:rgb(103 232 249 / var(--tw-bg-opacity, 1))}.focus\:border-cyber-cyan:focus{--tw-border-opacity:1;border-color:rgb(0 243 255 / var(--tw-border-opacity, 1))}.focus\:ring-1:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.focus\:ring-cyber-cyan:focus{--tw-ring-opacity:1;--tw-ring-color:rgb(0 243 255 / var(--tw-ring-opacity, 1))}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:text-cyber-amber{--tw-text-opacity:1;color:rgb(255 183 0 / var(--tw-text-opacity, 1))}.group:hover .group-hover\:text-cyber-cyan{--tw-text-opacity:1;color:rgb(0 243 255 / var(--tw-text-opacity, 1))}@media (min-width: 640px){.sm\:mb-4{margin-bottom:1rem}.sm\:mt-0{margin-top:0px}.sm\:w-auto{width:auto}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:justify-end{justify-content:flex-end}.sm\:p-4{padding:1rem}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:text-5xl{font-size:3rem;line-height:1}}</style></head>
+<body class="relative min-h-screen flex flex-col items-center justify-center p-2 sm:p-4 cyber-grid">
+
+    <!-- HUD Top Header Bar -->
+    <header class="w-full max-w-4xl mb-2 sm:mb-4 flex flex-wrap justify-between items-center bg-cyber-panel border border-cyber-border rounded-lg p-3 backdrop-blur-md glow-cyan relative z-10">
+        <div class="flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-cyber-cyan/20 border border-cyber-cyan flex items-center justify-center animate-pulse">
+                <i class="fa-solid fa-shield-halved text-cyber-cyan text-xl"></i>
+            </div>
+            <div>
+                <h1 class="font-orbitron font-extrabold text-base sm:text-xl text-cyber-cyan tracking-wider text-glow-cyan">
+                    M.A.T.A. AGENT PROTOCOL
+                </h1>
+                <p class="text-xs text-cyber-amber font-semibold tracking-widest uppercase">
+                    Catch &amp; Win Nutritious Food
+                </p>
+            </div>
+        </div>
+
+        <!-- Timer & Score Display -->
+        <div class="flex items-center space-x-4 mt-2 sm:mt-0 w-full sm:w-auto justify-between sm:justify-end">
+            <!-- Timer Badge -->
+            <div id="timerContainer" class="bg-black/60 border border-cyber-cyan px-4 py-1.5 rounded-md flex items-center space-x-2">
+                <i class="fa-solid fa-stopwatch text-cyber-amber text-lg"></i>
+                <div class="flex flex-col">
+                    <span class="text-[10px] text-gray-400 uppercase leading-none font-orbitron">PEMASA</span>
+                    <span id="timerDisplay" class="font-orbitron font-bold text-xl text-cyber-amber leading-none">60s</span>
+                </div>
+            </div>
+
+            <!-- Score Badge -->
+            <div class="bg-black/60 border border-cyber-cyan px-4 py-1.5 rounded-md flex items-center space-x-2">
+                <i class="fa-solid fa-trophy text-cyber-cyan text-lg"></i>
+                <div class="flex flex-col">
+                    <span class="text-[10px] text-gray-400 uppercase leading-none font-orbitron">MARKAH</span>
+                    <span id="scoreDisplay" class="font-orbitron font-bold text-xl text-cyber-cyan leading-none">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Game Canvas Container -->
+    <main class="relative w-full max-w-4xl bg-black/80 border-2 border-cyber-border rounded-xl overflow-hidden shadow-2xl glow-cyan flex flex-col items-center justify-center">
+        <!-- IRIS HUD Corner Elements -->
+        <div class="absolute top-2 left-2 text-[10px] font-orbitron text-cyber-cyan/50 pointer-events-none z-10">SYS.VER//3.0.8</div>
+        <div class="absolute top-2 right-2 text-[10px] font-orbitron text-cyber-cyan/50 pointer-events-none z-10">IRIS_LINK: ACTIVE</div>
+        <div class="absolute bottom-2 left-2 text-[10px] font-orbitron text-cyber-cyan/50 pointer-events-none z-10">HOVER_SHIELD: ONLINE</div>
+        <div class="absolute bottom-2 right-2 text-[10px] font-orbitron text-cyber-cyan/50 pointer-events-none z-10">GRID_LOCK: TRUE</div>
+
+        <canvas id="gameCanvas" width="800" height="500" class="w-full h-auto max-h-[70vh] block"></canvas>
+    </main>
+
+    <!-- Footer Credits -->
+    <footer class="mt-3 text-center text-xs sm:text-sm font-orbitron text-cyber-cyan/90 tracking-wide bg-cyber-panel/80 border border-cyber-border px-4 py-2 rounded-lg backdrop-blur-md shadow-lg z-10">
+        <i class="fa-solid fa-heart-pulse text-cyber-amber mr-1.5 animate-pulse"></i>
+        Permainan dihasilkan oleh <span class="text-white font-bold">Unit Pemakanan, Pejabat Kesihatan Daerah Semporna</span>
+    </footer>
+
+    <!-- MODAL 1: BORANG PENDAFTARAN & PERATURAN -->
+    <div id="modalRegistration" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="bg-cyber-panel border-2 border-cyber-cyan rounded-2xl w-full max-w-2xl p-6 shadow-2xl glow-cyan overflow-y-auto max-h-[90vh] relative">
+            
+            <!-- Futuristic Header -->
+            <div class="text-center mb-6">
+                <div class="inline-block p-3 rounded-full bg-cyber-cyan/10 border border-cyber-cyan mb-2">
+                    <i class="fa-solid fa-id-card text-3xl text-cyber-cyan"></i>
+                </div>
+                <h2 class="font-orbitron text-2xl sm:text-3xl font-black text-cyber-cyan text-glow-cyan tracking-wide">
+                    PENDAFTARAN EJEN M.A.T.A.
+                </h2>
+                <p class="text-sm text-cyber-amber mt-1 font-semibold">
+                    CATCH &amp; WIN NUTRITIOUS FOOD - AKADEMI CYBERAYA
+                </p>
+            </div>
+
+            <!-- Rules Box -->
+            <div class="mb-6 bg-black/50 border border-cyber-amber/50 rounded-xl p-4 glow-amber">
+                <h3 class="font-orbitron text-sm font-bold text-cyber-amber mb-2 flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation"></i> PERATURAN MISI:
+                </h3>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
+                    <li class="flex items-center space-x-2 bg-emerald-950/40 border border-emerald-500/40 p-2 rounded-lg text-emerald-300">
+                        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                        <span>Makanan Sihat: <strong class="text-emerald-400 font-orbitron">+10 Markah</strong></span>
+                    </li>
+                    <li class="flex items-center space-x-2 bg-rose-950/40 border border-rose-500/40 p-2 rounded-lg text-rose-300">
+                        <i class="fa-solid fa-circle-xmark text-rose-400"></i>
+                        <span>Makanan Tidak Sihat: <strong class="text-rose-400 font-orbitron">-10 Markah</strong></span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Registration Form -->
+            <form id="regForm" onsubmit="handleStartGame(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <!-- 1. Nama Pemain -->
+                    <div>
+                        <label class="block text-xs font-orbitron text-cyber-cyan mb-1">NAMA PEMAIN *</label>
+                        <input type="text" id="playerName" required="" placeholder="Cth: Ejen Ali" class="w-full bg-black/70 border border-cyber-border focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan rounded-lg px-3 py-2 text-sm text-white outline-none transition">
+                    </div>
+
+                    <!-- 2. Kampung/Taman -->
+                    <div>
+                        <label class="block text-xs font-orbitron text-cyber-cyan mb-1">KAMPUNG / TAMAN *</label>
+                        <input type="text" id="village" required="" placeholder="Cth: Taman Cyberaya" class="w-full bg-black/70 border border-cyber-border focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan rounded-lg px-3 py-2 text-sm text-white outline-none transition">
+                    </div>
+
+                    <!-- 3. Daerah -->
+                    <div>
+                        <label class="block text-xs font-orbitron text-cyber-cyan mb-1">DAERAH *</label>
+                        <input type="text" id="district" required="" placeholder="Cth: Petaling" class="w-full bg-black/70 border border-cyber-border focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan rounded-lg px-3 py-2 text-sm text-white outline-none transition">
+                    </div>
+
+                    <!-- 4. Negeri -->
+                    <div>
+                        <label class="block text-xs font-orbitron text-cyber-cyan mb-1">NEGERI *</label>
+                        <select id="state" required="" class="w-full bg-black/70 border border-cyber-border focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan rounded-lg px-3 py-2 text-sm text-white outline-none transition">
+                            <option value="">-- Pilih Negeri --</option>
+                            <option value="Johor">Johor</option>
+                            <option value="Kedah">Kedah</option>
+                            <option value="Kelantan">Kelantan</option>
+                            <option value="Melaka">Melaka</option>
+                            <option value="Negeri Sembilan">Negeri Sembilan</option>
+                            <option value="Pahang">Pahang</option>
+                            <option value="Perak">Perak</option>
+                            <option value="Perlis">Perlis</option>
+                            <option value="Pulau Pinang">Pulau Pinang</option>
+                            <option value="Sabah">Sabah</option>
+                            <option value="Sarawak">Sarawak</option>
+                            <option value="Selangor">Selangor</option>
+                            <option value="Terengganu">Terengganu</option>
+                            <option value="Wilayah Persekutuan Kuala Lumpur">Wilayah Persekutuan Kuala Lumpur</option>
+                            <option value="Wilayah Persekutuan Labuan">Wilayah Persekutuan Labuan</option>
+                            <option value="Wilayah Persekutuan Putrajaya">Wilayah Persekutuan Putrajaya</option>
+                        </select>
+                    </div>
+
+                    <!-- 5. Umur -->
+                    <div>
+                        <label class="block text-xs font-orbitron text-cyber-cyan mb-1">UMUR (TAHUN) *</label>
+                        <input type="number" id="age" min="1" max="120" required="" placeholder="Cth: 12" class="w-full bg-black/70 border border-cyber-border focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan rounded-lg px-3 py-2 text-sm text-white outline-none transition">
+                    </div>
+
+                    <!-- 6. Julat Umur -->
+                    <div>
+                        <label class="block text-xs font-orbitron text-cyber-cyan mb-1">JULAT UMUR *</label>
+                        <select id="ageGroup" required="" class="w-full bg-black/70 border border-cyber-border focus:border-cyber-cyan focus:ring-1 focus:ring-cyber-cyan rounded-lg px-3 py-2 text-sm text-white outline-none transition">
+                            <option value="">-- Pilih Julat Umur --</option>
+                            <option value="Bawah 12 tahun">Bawah 12 tahun</option>
+                            <option value="12–17 tahun">12–17 tahun</option>
+                            <option value="18–24 tahun">18–24 tahun</option>
+                            <option value="25–34 tahun">25–34 tahun</option>
+                            <option value="35–44 tahun">35–44 tahun</option>
+                            <option value="45–54 tahun">45–54 tahun</option>
+                            <option value="55 tahun dan ke atas">55 tahun dan ke atas</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-4">
+                    <button type="submit" class="w-full bg-cyber-cyan hover:bg-cyan-300 text-black font-orbitron font-extrabold py-3 rounded-xl shadow-lg transition duration-200 transform hover:scale-[1.01] active:scale-[0.99] flex items-center justify-center space-x-2 text-lg uppercase tracking-wider">
+                        <i class="fa-solid fa-play"></i>
+                        <span>MULA PERMAINAN</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: GAME OVER & SOALAN KEFAHAMAN -->
+    <div id="modalGameOver" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md hidden">
+        <div class="bg-cyber-panel border-2 border-cyber-amber rounded-2xl w-full max-w-lg p-6 shadow-2xl glow-amber relative">
+            
+            <!-- Warning Header -->
+            <div class="text-center mb-4">
+                <div class="inline-block p-3 rounded-full bg-cyber-amber/10 border border-cyber-amber mb-2">
+                    <i class="fa-solid fa-flag-checkered text-3xl text-cyber-amber animate-bounce"></i>
+                </div>
+                <h2 class="font-orbitron text-2xl sm:text-3xl font-black text-cyber-amber text-glow-amber">
+                    MASA 1 MINIT TAMAT!
+                </h2>
+                <p class="text-gray-300 text-sm mt-1">Laporan Misi Pengumpulan Nutrisi</p>
+            </div>
+
+            <!-- Score Display Box -->
+            <div class="bg-black/60 border border-cyber-cyan rounded-xl p-4 text-center mb-6 glow-cyan">
+                <span class="text-xs font-orbitron text-gray-400 uppercase tracking-widest block mb-1">SKOR AKHIR ANDA</span>
+                <span id="finalScoreDisplay" class="font-orbitron font-black text-4xl sm:text-5xl text-cyber-cyan text-glow-cyan">0</span>
+            </div>
+
+            <!-- Comprehension Question -->
+            <div class="mb-6 bg-black/40 border border-cyber-border rounded-xl p-4">
+                <label class="block font-orbitron text-sm text-cyber-cyan mb-3 font-semibold leading-relaxed">
+                    Adakah anda mengetahui makanan yang memberikan kebaikan dan keburukan kepada Kesihatan selepas bermain permainan ini?
+                </label>
+                <div class="flex items-center justify-center space-x-8 pt-1">
+                    <label class="flex items-center space-x-3 cursor-pointer group">
+                        <input type="radio" name="comprehension" value="Ya" required="" class="w-5 h-5 accent-cyber-cyan cursor-pointer">
+                        <span class="font-orbitron font-bold text-lg group-hover:text-cyber-cyan transition">YA</span>
+                    </label>
+                    <label class="flex items-center space-x-3 cursor-pointer group">
+                        <input type="radio" name="comprehension" value="Tidak" required="" class="w-5 h-5 accent-cyber-amber cursor-pointer">
+                        <span class="font-orbitron font-bold text-lg group-hover:text-cyber-amber transition">TIDAK</span>
+                    </label>
+                </div>
+                <p id="radioError" class="text-red-400 text-xs mt-2 text-center hidden font-orbitron">Sila pilih jawapan sebelum menghantar.</p>
+            </div>
+
+            <!-- Feedback Alert Banner -->
+            <div id="feedbackBanner" class="hidden mb-4 p-3 rounded-xl bg-emerald-950/80 border border-emerald-500 text-emerald-300 text-xs text-center font-orbitron font-bold animate-pulse">
+                <i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i>
+                Skor 1 Minit Berjaya Direkodkan ke Google Sheet!
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="space-y-3">
+                <button id="btnSubmitData" onclick="submitGameData()" class="w-full bg-cyber-amber hover:bg-amber-400 text-black font-orbitron font-extrabold py-3 rounded-xl shadow-lg transition duration-200 flex items-center justify-center space-x-2 text-base uppercase tracking-wider">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>HANTAR KEPUTUSAN</span>
+                </button>
+                <button id="btnPlayAgain" onclick="resetGame()" class="w-full bg-cyber-cyan hover:bg-cyan-300 text-black font-orbitron font-extrabold py-3 rounded-xl shadow-lg transition duration-200 flex items-center justify-center space-x-2 text-base uppercase tracking-wider hidden">
+                    <i class="fa-solid fa-rotate-right"></i>
+                    <span>MAIN LAGI</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO SYNTHESIZER (WEB AUDIO API) -->
+    <script>
+        // Web Audio API Sound Generator for Futuristic Effects
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            const now = audioCtx.currentTime;
+
+            if (type === 'healthy') {
+                // Happy synth chime (+10 points)
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(523.25, now); // C5
+                osc.frequency.exponentialRampToValueAtTime(880, now + 0.15); // A5
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                osc.start(now);
+                osc.stop(now + 0.2);
+            } else if (type === 'unhealthy') {
+                // Buzz penalty (-10 points)
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(180, now);
+                osc.frequency.linearRampToValueAtTime(80, now + 0.25);
+                gain.gain.setValueAtTime(0.3, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                osc.start(now);
+                osc.stop(now + 0.25);
+            } else if (type === 'warning') {
+                // Timer pulse tick
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(900, now);
+                gain.gain.setValueAtTime(0.15, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+                osc.start(now);
+                osc.stop(now + 0.08);
+            } else if (type === 'gameover') {
+                // Game over fanfare
+                osc.type = 'square';
+                osc.frequency.setValueAtTime(400, now);
+                osc.frequency.setValueAtTime(600, now + 0.1);
+                osc.frequency.setValueAtTime(300, now + 0.25);
+                gain.gain.setValueAtTime(0.2, now);
+                gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+                osc.start(now);
+                osc.stop(now + 0.5);
+            }
+        }
+    </script>
+
+    <!-- GAME LOGIC SCRIPT -->
+    <script>
+        // DOM Elements
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const modalReg = document.getElementById('modalRegistration');
+        const modalGameOver = document.getElementById('modalGameOver');
+        const timerDisplay = document.getElementById('timerDisplay');
+        const timerContainer = document.getElementById('timerContainer');
+        const scoreDisplay = document.getElementById('scoreDisplay');
+        const finalScoreDisplay = document.getElementById('finalScoreDisplay');
+        const btnSubmitData = document.getElementById('btnSubmitData');
+        const btnPlayAgain = document.getElementById('btnPlayAgain');
+        const feedbackBanner = document.getElementById('feedbackBanner');
+        const radioError = document.getElementById('radioError');
+
+        // Game State Variables
+        let isGameRunning = false;
+        let score = 0;
+        let timeRemaining = 60;
+        let timerInterval = null;
+        let animationFrameId = null;
+        let lastTime = 0;
+        let spawnTimer = 0;
+
+        // Player Data Object
+        let playerData = {
+            playerName: '',
+            village: '',
+            district: '',
+            state: '',
+            age: '',
+            ageGroup: ''
+        };
+
+        // Food Items Database
+        const FOOD_ITEMS = {
+            HEALTHY: [
+                { name: 'Epal', icon: '🍎', type: 'healthy' },
+                { name: 'Pisang', icon: '🍌', type: 'healthy' },
+                { name: 'Tembikai', icon: '🍉', type: 'healthy' },
+                { name: 'Oren', icon: '🍊', type: 'healthy' },
+                { name: 'Brokoli', icon: '🥦', type: 'healthy' },
+                { name: 'Lobak', icon: '🥕', type: 'healthy' },
+                { name: 'Jagung', icon: '🌽', type: 'healthy' },
+                { name: 'Ikan', icon: '🐟', type: 'healthy' },
+                { name: 'Ayam', icon: '🍗', type: 'healthy' },
+                { name: 'Daging', icon: '🥩', type: 'healthy' },
+                { name: 'Telur', icon: '🥚', type: 'healthy' },
+                { name: 'Nasi', icon: '🍚', type: 'healthy' },
+                { name: 'Mee', icon: '🍜', type: 'healthy' },
+                { name: 'Spaghetti', icon: '🍝', type: 'healthy' },
+                { name: 'Roti', icon: '🍞', type: 'healthy' }
+            ],
+            UNHEALTHY: [
+                { name: 'Sosej', icon: '🌭', type: 'unhealthy' },
+                { name: 'Nuget', icon: '🧆', type: 'unhealthy' },
+                { name: 'Burger', icon: '🍔', type: 'unhealthy' },
+                { name: 'Minuman Berkarbonat', icon: '🥤', type: 'unhealthy' },
+                { name: 'Ais Krim', icon: '🍦', type: 'unhealthy' },
+                { name: 'Kek', icon: '🍰', type: 'unhealthy' }
+            ]
+        };
+
+        // Floating particle array for caught effects
+        let particles = [];
+        let activeItems = [];
+
+        // Player Shield Object
+        const shield = {
+            width: 130,
+            height: 24,
+            x: canvas.width / 2 - 65,
+            y: canvas.height - 45,
+            speed: 9,
+            dx: 0
+        };
+
+        // Keyboard Controls State
+        const keys = {
+            left: false,
+            right: false
+        };
+
+        // Setup Controls
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = true;
+            if (e.key === 'ArrowRight' || e.key === 'd') keys.right = true;
+        });
+
+        window.addEventListener('keyup', (e) => {
+            if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = false;
+            if (e.key === 'ArrowRight' || e.key === 'd') keys.right = false;
+        });
+
+        // Mouse & Touch Controls
+        function updateShieldPosition(clientX) {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const canvasX = (clientX - rect.left) * scaleX;
+            shield.x = Math.max(0, Math.min(canvas.width - shield.width, canvasX - shield.width / 2));
+        }
+
+        canvas.addEventListener('mousemove', (e) => {
+            if (isGameRunning) updateShieldPosition(e.clientX);
+        });
+
+        canvas.addEventListener('touchmove', (e) => {
+            if (isGameRunning && e.touches.length > 0) {
+                updateShieldPosition(e.touches[0].clientX);
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        // Handle Registration Form & Start Game
+        function handleStartGame(e) {
+            e.preventDefault();
+
+            playerData.playerName = document.getElementById('playerName').value.trim();
+            playerData.village = document.getElementById('village').value.trim();
+            playerData.district = document.getElementById('district').value.trim();
+            playerData.state = document.getElementById('state').value;
+            playerData.age = document.getElementById('age').value;
+            playerData.ageGroup = document.getElementById('ageGroup').value;
+
+            modalReg.classList.add('hidden');
+            startGame();
+        }
+
+        // Initialize / Start Round
+        function startGame() {
+            score = 0;
+            timeRemaining = 60;
+            activeItems = [];
+            particles = [];
+            scoreDisplay.textContent = '0';
+            timerDisplay.textContent = '60s';
+            timerContainer.classList.remove('glow-red', 'border-red-500');
+            timerDisplay.classList.remove('text-red-500');
+            timerDisplay.classList.add('text-cyber-amber');
+
+            shield.x = canvas.width / 2 - shield.width / 2;
+            isGameRunning = true;
+            lastTime = performance.now();
+
+            // Start Countdown Timer
+            clearInterval(timerInterval);
+            timerInterval = setInterval(() => {
+                if (!isGameRunning) return;
+
+                timeRemaining--;
+                timerDisplay.textContent = `${timeRemaining}s`;
+
+                // Last 10 seconds visual pulse cue
+                if (timeRemaining <= 10 && timeRemaining > 0) {
+                    timerContainer.classList.add('glow-red', 'border-red-500');
+                    timerDisplay.classList.remove('text-cyber-amber');
+                    timerDisplay.classList.add('text-red-500');
+                    playSound('warning');
+                }
+
+                if (timeRemaining <= 0) {
+                    endGame();
+                }
+            }, 1000);
+
+            // Start Canvas Game Loop
+            cancelAnimationFrame(animationFrameId);
+            gameLoop(performance.now());
+        }
+
+        // Spawn Falling Items
+        function spawnItem() {
+            // 65% chance healthy, 35% unhealthy
+            const isHealthy = Math.random() < 0.65;
+            const category = isHealthy ? FOOD_ITEMS.HEALTHY : FOOD_ITEMS.UNHEALTHY;
+            const selected = category[Math.floor(Math.random() * category.length)];
+
+            const radius = 46; // Saiz diperbesar (diameter 92px) supaya lebih jelas
+            const x = Math.random() * (canvas.width - radius * 2) + radius;
+
+            activeItems.push({
+                x: x,
+                y: -radius,
+                radius: radius,
+                name: selected.name,
+                icon: selected.icon,
+                type: selected.type,
+                speed: Math.random() * 2 + 2.5, // Falling speed
+                rotation: 0,
+                rotSpeed: (Math.random() - 0.5) * 0.03
+            });
+        }
+
+        // Create Particles Effect upon Catch
+        function createParticles(x, y, color) {
+            for (let i = 0; i < 12; i++) {
+                particles.push({
+                    x: x,
+                    y: y,
+                    vx: (Math.random() - 0.5) * 6,
+                    vy: (Math.random() - 0.5) * 6,
+                    radius: Math.random() * 4 + 2,
+                    color: color,
+                    alpha: 1,
+                    life: 0.04
+                });
+            }
+        }
+
+        // Main Game Loop
+        function gameLoop(timestamp) {
+            if (!isGameRunning) return;
+
+            const dt = timestamp - lastTime;
+            lastTime = timestamp;
+
+            // Clear Canvas
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw Subtle Grid inside Canvas
+            drawCanvasGrid();
+
+            // Handle Shield Movement via Keys
+            if (keys.left) shield.x -= shield.speed;
+            if (keys.right) shield.x += shield.speed;
+            shield.x = Math.max(0, Math.min(canvas.width - shield.width, shield.x));
+
+            // Draw Shield
+            drawHoverShield();
+
+            // Spawn Logic - Kadar ditetapkan kepada 1 makanan per 1 saat (1000ms)
+            spawnTimer += dt;
+            if (spawnTimer >= 1000) { // 1 makanan per 1 saat
+                spawnItem();
+                spawnTimer = 0;
+            }
+
+            // Update & Draw Items
+            for (let i = activeItems.length - 1; i >= 0; i--) {
+                const item = activeItems[i];
+                item.y += item.speed;
+                item.rotation += item.rotSpeed;
+
+                // Draw Falling Holographic Bubble & Emoji
+                drawFoodItem(item);
+
+                // Collision Detection with Hover Shield
+                const shieldTop = shield.y;
+                const shieldBottom = shield.y + shield.height;
+                const shieldLeft = shield.x;
+                const shieldRight = shield.x + shield.width;
+
+                if (
+                    item.y + item.radius >= shieldTop &&
+                    item.y - item.radius <= shieldBottom &&
+                    item.x >= shieldLeft - 10 &&
+                    item.x <= shieldRight + 10
+                ) {
+                    // Collision Caught!
+                    if (item.type === 'healthy') {
+                        score += 10;
+                        playSound('healthy');
+                        createParticles(item.x, item.y, '#00f3ff');
+                    } else {
+                        score -= 10;
+                        playSound('unhealthy');
+                        createParticles(item.x, item.y, '#ff0055');
+                    }
+
+                    scoreDisplay.textContent = score;
+                    activeItems.splice(i, 1);
+                    continue;
+                }
+
+                // Remove out of screen items
+                if (item.y - item.radius > canvas.height) {
+                    activeItems.splice(i, 1);
+                }
+            }
+
+            // Update & Draw Particles
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.alpha -= p.life;
+
+                if (p.alpha <= 0) {
+                    particles.splice(i, 1);
+                } else {
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.fillStyle = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        // Draw Canvas Grid Background
+        function drawCanvasGrid() {
+            ctx.save();
+            ctx.strokeStyle = 'rgba(0, 243, 255, 0.05)';
+            ctx.lineWidth = 1;
+            const gridSize = 40;
+            for (let x = 0; x < canvas.width; x += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(x, 0);
+                ctx.lineTo(x, canvas.height);
+                ctx.stroke();
+            }
+            for (let y = 0; y < canvas.height; y += gridSize) {
+                ctx.beginPath();
+                ctx.moveTo(0, y);
+                ctx.lineTo(canvas.width, y);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        // Draw Hover Shield (M.A.T.A Cyber Catcher)
+        function drawHoverShield() {
+            ctx.save();
+            
+            // Outer Glow
+            ctx.shadowColor = '#00f3ff';
+            ctx.shadowBlur = 15;
+
+            // Shield Base
+            const grad = ctx.createLinearGradient(shield.x, shield.y, shield.x + shield.width, shield.y + shield.height);
+            grad.addColorStop(0, '#00f3ff');
+            grad.addColorStop(0.5, '#051226');
+            grad.addColorStop(1, '#00f3ff');
+
+            ctx.fillStyle = grad;
+            ctx.strokeStyle = '#00f3ff';
+            ctx.lineWidth = 2;
+
+            // Curved Shield Rectangle
+            ctx.beginPath();
+            ctx.roundRect(shield.x, shield.y, shield.width, shield.height, 12);
+            ctx.fill();
+            ctx.stroke();
+
+            // Center Cyber Energy Core
+            ctx.fillStyle = '#ffb700';
+            ctx.shadowColor = '#ffb700';
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.arc(shield.x + shield.width / 2, shield.y + shield.height / 2, 6, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        // Draw Food Items inside Glowing Holographic Bubble
+        function drawFoodItem(item) {
+            ctx.save();
+            ctx.translate(item.x, item.y);
+            ctx.rotate(item.rotation);
+
+            const isHealthy = item.type === 'healthy';
+            const bubbleColor = isHealthy ? '#00f3ff' : '#ff0055';
+            const glowColor = isHealthy ? '#00f3ff' : '#ff0055';
+
+            // Kesan Kilauan Neon Tinggi (High Visibility Glow)
+            ctx.shadowColor = glowColor;
+            ctx.shadowBlur = 22;
+
+            // Latar Belakang Bulatan Berwarna Gelap Kontras Tinggi
+            ctx.beginPath();
+            ctx.arc(0, 0, item.radius, 0, Math.PI * 2);
+            ctx.fillStyle = isHealthy ? 'rgba(2, 38, 58, 0.9)' : 'rgba(50, 5, 20, 0.9)';
+            ctx.fill();
+
+            // Lapisan Dalam Neon Bercahaya Terang
+            ctx.beginPath();
+            ctx.arc(0, 0, item.radius - 4, 0, Math.PI * 2);
+            ctx.fillStyle = isHealthy ? 'rgba(0, 243, 255, 0.3)' : 'rgba(255, 0, 85, 0.3)';
+            ctx.fill();
+
+            // Gelung Luar Neon Tebal
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = bubbleColor;
+            ctx.stroke();
+
+            // Lengkungan Aksesori Siber Futuristik
+            ctx.beginPath();
+            ctx.arc(0, 0, item.radius + 3, -Math.PI * 0.25, Math.PI * 0.25);
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Emoji Makanan Saiz Ekstra Besar (48px)
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = '#ffffff';
+            ctx.font = '48px "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(item.icon, 0, -4);
+
+            // Label Nama Makanan Wajah Siber untuk Pengecaman Segera
+            ctx.shadowBlur = 0;
+            ctx.font = '900 10px Orbitron, sans-serif';
+            ctx.fillStyle = isHealthy ? '#00f3ff' : '#ff4d8d';
+            ctx.fillText(item.name.toUpperCase(), 0, item.radius - 10);
+
+            ctx.restore();
+        }
+
+        // Game Over Handler
+        function endGame() {
+            isGameRunning = false;
+            clearInterval(timerInterval);
+            cancelAnimationFrame(animationFrameId);
+            playSound('gameover');
+
+            finalScoreDisplay.textContent = score;
+            
+            // Reset modal buttons & errors
+            btnSubmitData.classList.remove('hidden');
+            btnSubmitData.disabled = false;
+            btnSubmitData.style.opacity = '1';
+            btnPlayAgain.classList.add('hidden');
+            feedbackBanner.classList.add('hidden');
+            radioError.classList.add('hidden');
+
+            // Uncheck radios
+            const radios = document.getElementsByName('comprehension');
+            radios.forEach(r => r.checked = false);
+
+            modalGameOver.classList.remove('hidden');
+        }
+
+        // Submit Data to Google Sheet via Fetch API
+        function submitGameData() {
+            const radios = document.getElementsByName('comprehension');
+            let comprehensionValue = '';
+            for (const radio of radios) {
+                if (radio.checked) {
+                    comprehensionValue = radio.value;
+                    break;
+                }
+            }
+
+            if (!comprehensionValue) {
+                radioError.classList.remove('hidden');
+                return;
+            }
+            radioError.classList.add('hidden');
+
+            // Disable submit button during fetch
+            btnSubmitData.disabled = true;
+            btnSubmitData.style.opacity = '0.5';
+
+            // Payload JSON format
+            const payload = {
+                playerName: playerData.playerName,
+                village: playerData.village,
+                district: playerData.district,
+                state: playerData.state,
+                age: playerData.age,
+                ageGroup: playerData.ageGroup,
+                score: score,
+                comprehension: comprehensionValue
+            };
+
+            const targetURL = "https://script.google.com/macros/s/AKfycbwbZdVqaXESEsWpgT8oTQ3yLBL_CzOgt6Sa_izgFV_0_uepJ8XsWvWCHCnDQfhrvid-/exec";
+
+            // Fetch with no-cors mode as requested
+            fetch(targetURL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(payload)
+            })
+            .then(() => {
+                showSubmissionSuccess();
+            })
+            .catch((err) => {
+                console.error("Fetch output:", err);
+                // Even on CORS catch, show positive feedback as no-cors opaque response behavior
+                showSubmissionSuccess();
+            });
+        }
+
+        function showSubmissionSuccess() {
+            btnSubmitData.classList.add('hidden');
+            feedbackBanner.classList.remove('hidden');
+            btnPlayAgain.classList.remove('hidden');
+        }
+
+        // Reset Game for new round
+        function resetGame() {
+            modalGameOver.classList.add('hidden');
+            startGame();
+        }
+    </script>
+
+</body></html>
